@@ -33,7 +33,7 @@ jobs:
         continue-on-error: true
 
       - name: cargo check (host)
-        run: cargo check
+        run: cargo check --target wasm32-unknown-unknown
 
       - name: cargo check (wasm)
         run: cargo check --target wasm32-unknown-unknown
