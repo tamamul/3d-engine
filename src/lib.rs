@@ -67,8 +67,9 @@ impl MarsaEngine {
 
         let mut scene = Scene::new();
         // Seed with a simple textured cube so something is visible immediately
+        let starter_id = scene.next_id();
         scene.add(SceneObject {
-            id: scene.next_id(),
+            id: starter_id,
             kind: ObjectKind::Cube,
             position: glam::Vec3::ZERO,
             rotation: glam::Vec3::ZERO,

@@ -17,9 +17,9 @@ default = ["console_error_panic_hook"]
 
 [dependencies]
 # Core graphics
-wgpu = { version = "23.0", features = ["webgl"] }  # webgl feature helps broader browser support; WebGPU preferred
+wgpu = { version = "23.0", features = ["webgl", "webgpu"] }  # webgl feature helps broader browser support; WebGPU preferred
 bytemuck = { version = "1.16", features = ["derive"] }
-glam = { version = "0.29", features = ["bytemuck"] }
+glam = { version = "0.29", features = ["bytemuck", "serde"] }
 
 # WASM / browser interop
 wasm-bindgen = "0.2"

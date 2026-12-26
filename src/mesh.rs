@@ -1,7 +1,6 @@
 //! Basic building block geometries.
 
 use bytemuck::{Pod, Zeroable};
-use glam::Vec3;
 
 #[repr(C)]
 #[derive(Copy, Clone, Debug, Pod, Zeroable)]
@@ -95,8 +94,6 @@ pub fn floor(size: f32) -> MeshData {
 /// Vertical wall (XY plane, thin in Z).
 pub fn wall(width: f32, height: f32) -> MeshData {
     let t = 0.08; // thickness
-    let w = width * 0.5;
-    let h = height;
     // Simplified box
     let mut m = cube();
     for v in &mut m.vertices {
