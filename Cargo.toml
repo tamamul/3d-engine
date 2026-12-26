@@ -1,0 +1,64 @@
+[package]
+name = "marsa-3d-engine"
+version = "0.1.0"
+edition = "2021"
+authors = ["MARSA Team"]
+description = "Simple 3D building object editor engine powered by Rust + wgpu + WebAssembly"
+license = "MIT"
+repository = "https://github.com/tamamul/3d-engine"
+keywords = ["3d", "wgpu", "wasm", "webgpu", "editor"]
+categories = ["graphics", "wasm", "web-programming"]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = ["console_error_panic_hook"]
+
+[dependencies]
+# Core graphics
+wgpu = { version = "23.0", features = ["webgl"] }  # webgl feature helps broader browser support; WebGPU preferred
+bytemuck = { version = "1.16", features = ["derive"] }
+glam = { version = "0.29", features = ["bytemuck"] }
+
+# WASM / browser interop
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = [
+    "Document",
+    "Element",
+    "HtmlCanvasElement",
+    "Window",
+    "CssStyleDeclaration",
+    "Event",
+    "MouseEvent",
+    "WheelEvent",
+    "KeyboardEvent",
+    "Performance",
+    "console",
+    "ImageBitmap",
+    "HtmlImageElement",
+    "Blob",
+    "Url",
+    "File",
+    "FileReader",
+    "FileList",
+    "DragEvent",
+] }
+console_error_panic_hook = { version = "0.1.7", optional = true }
+
+# Serialization for project save/load
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Logging
+log = "0.4"
+console_log = "1.0"
+
+[profile.release]
+opt-level = "s"
+lto = true
+
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = false

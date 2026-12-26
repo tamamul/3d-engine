@@ -1,0 +1,27 @@
+# Rust
+/target/
+**/*.rs.bk
+Cargo.lock
+
+# WASM package (generated)
+/pkg/
+/web/pkg/
+
+# Node (if used later)
+node_modules/
+dist/
+
+# OS / IDE
+.DS_Store
+*.swp
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+
+# Local assets that may be large
+/assets/*.png
+/assets/*.jpg
+!/assets/.gitkeep
